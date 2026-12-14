@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan UAS OAK</title>
+<meta name="claude:search" content="Web latihan soal ujian Organisasi dan Arsitektur Komputer pertemuan 9 sampai 15: memori eksternal, input/output, dukungan sistem operasi, sistem bilangan, aritmatika biner, operasi logika dan shift. Pengguna mengerjakan simulasi ujian tiga bagian a sampai h, latihan hitungan acak dengan pembahasan langkah demi langkah, soal pilihan ganda dan esai teori, serta ringkasan tabel. Tampilan gelap ungu dengan aksen merah muda, mirip bank soal atau kuis interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--pn:#24162a;--pn2:#2f1e36;--ln:#45304f;--ink:#fff;--mut:#cdbcd8;--du:#8f7aa8;--ac:#ff8fa3;--ok:#7ee2b8;--no:#ff7a5c;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--disp:"Inter Tight","Inter",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0}
+h2{font-weight:600;font-size:clamp(22px,3vw,30px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--pn2);padding:8px 16px}
+button:hover{border-color:var(--du)}
+button.pri{background:var(--ac);color:#2a0d18;border-color:var(--ac);font-weight:600}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+input,select,textarea{font-size:16px;background:#140b18;border:1px solid var(--ln);border-radius:10px;padding:10px 12px;min-height:44px}
+sub{font-size:.7em}
+pre,.scroll{overflow-x:auto}
+code{font-family:var(--mono);overflow-wrap:anywhere}
+.mut{color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:linear-gradient(180deg,#2a1530,#1a0f1f);border-bottom:1px solid var(--ln)}
+.hd .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:end}
+.hd h1{font-weight:300;font-size:clamp(34px,5.4vw,52px);letter-spacing:-.01em}
+.hd p{margin:10px 0 0;color:var(--mut);max-width:62ch}
+.npm{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+.npm label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.npm input{width:7.5em;text-align:center;font-family:var(--mono);font-size:20px}
+.sc{font-family:var(--disp);font-size:14px;color:var(--mut)}
+.sc b{display:block;font-size:30px;font-weight:600;color:var(--ac);line-height:1}
+@media(max-width:760px){.hd .wrap{grid-template-columns:minmax(0,1fr)}}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(26,15,31,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln);padding-inline:max(5vw,16px)}
+nav.tabs .wrap{display:flex;gap:4px;padding:6px 0}
+nav.tabs a{flex:none;color:var(--mut);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav.tabs a.on{background:var(--ac);color:#2a0d18}
+</style>
+<header class="hd band">
+  <div class="wrap">
+    <div>
+      <h1>Latihan UAS Organisasi &amp; Arsitektur Komputer</h1>
+      <p>Pertemuan 9–15: memori eksternal, I/O, dukungan OS, sistem bilangan, aritmatika biner, logika &amp; shift. Soal hitungan dibuat acak tanpa batas, dan setiap pembahasan mengikuti cara di slide.</p>
+    </div>
+    <div class="npm">
+      <label for="npmN">Digit terakhir NPM (N)<input id="npmN" maxlength="1" inputmode="numeric" placeholder="N" autocomplete="off"></label>
+      <div class="sc">Hitungan benar<b id="gScore">0 / 0</b></div>
+    </div>
+  </div>
+</header>
+<nav class="tabs"><div class="wrap scroll">
+  <a href="#simulasi" data-v="simulasi">Simulasi ujian</a>
+  <a href="#latihan" data-v="latihan">Latihan hitungan</a>
+  <a href="#slide" data-v="slide">Soal slide &amp; NPM</a>
+  <a href="#teori" data-v="teori">Teori</a>
+  <a href="#ringkasan" data-v="ringkasan">Ringkasan</a>
+</div></nav>
+
+<style>
+main section{display:none}main section.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0 8px}
+.bar label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.paper{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:clamp(16px,3vw,32px);margin-top:16px}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;border-bottom:1px dashed var(--ln);padding-bottom:14px}
+.ph h2{font-size:clamp(20px,2.6vw,26px)}
+.tm{font-family:var(--mono);font-size:22px;color:var(--ac)}
+.bg{margin-top:26px}
+.bg h3{font-size:20px;font-weight:600;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bg h3 em{font-style:normal;font-family:var(--mono);color:var(--ac)}
+.bg .ins{color:var(--mut);margin:6px 0 4px}
+.bs{font-family:var(--mono);font-size:14px;color:var(--ok);margin-left:auto}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:20px}
+.res div{background:var(--pn2);border-radius:14px;padding:14px 16px}
+.res b{display:block;font-family:var(--disp);font-size:34px;font-weight:600;color:var(--ac);line-height:1.1}
+</style>
+<main class="band"><div class="wrap">
+
+<section id="v-simulasi">
+  <h2>Simulasi ujian: 3 bagian, masing-masing a–h</h2>
+  <p class="mut">Kerjakan seperti ujian sungguhan, lalu tekan <b>Kumpulkan</b> untuk menilai dan membuka pembahasan tiap butir.</p>
+  <div class="bar">
+    <label for="simPk">Paket
+      <select id="simPk">
+        <option value="A">A · Konversi / Aritmatika / Logika</option>
+        <option value="B">B · Teori esai / Konversi / Aritmatika + logika</option>
+        <option value="C">C · Gaya latihan dosen (pakai N NPM)</option>
+      </select></label>
+    <label for="simLv">Tingkat
+      <select id="simLv"><option value="1">Mudah</option><option value="2" selected>Sedang (setara slide)</option><option value="3">Sulit</option></select></label>
+    <button class="pri" id="simNew">Buat paket baru</button>
+    <button id="simTime">Mulai timer 100 menit</button>
+  </div>
+  <div class="paper" id="simPaper"></div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:999px;font-size:15px;background:transparent}
+.chips button.on{background:var(--du);border-color:var(--du);color:#fff}
+.tg2{font-size:14px;color:var(--mut);margin:10px 0 2px;font-weight:600}
+.lat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.lat{grid-template-columns:minmax(0,1fr)}}
+.rk h3{font-size:18px;font-weight:600;margin-bottom:10px}
+.rr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.rr .tr{height:10px;background:var(--pn2);border-radius:99px;overflow:hidden}
+.rr .tr i{display:block;height:100%;background:var(--ac)}
+.rr span:last-child{font-family:var(--mono);color:var(--mut);text-align:right}
+</style>
+<section id="v-latihan">
+  <h2>Latihan hitungan per topik</h2>
+  <p class="mut">Pilih topik di panel kanan (di HP: di bawah soal). Setiap tekan "Soal baru" angkanya berganti. Tekan Enter untuk memeriksa.</p>
+  <div class="bar">
+    <label for="latLv">Tingkat
+      <select id="latLv"><option value="1">Mudah</option><option value="2" selected>Sedang (setara slide)</option><option value="3">Sulit</option></select></label>
+    <button class="pri" id="latNew">Soal baru</button>
+    <button id="latAll">Pilih semua</button>
+    <button id="latNone">Kosongkan</button>
+  </div>
+  <div class="lat">
+    <div id="latCard"></div>
+    <aside class="paper rk"><h3>Topik</h3><div id="topicChips"></div><h3 style="margin-top:18px">Rekap per topik</h3><div id="rekap"></div><button id="rkReset" style="margin-top:12px">Reset rekap</button></aside>
+  </div>
+</section>
+
+<section id="v-slide">
+  <h2>Soal persis dari slide + latihan versi NPM kamu</h2>
+  <p class="mut" id="slideNote">Semua contoh dan latihan di slide P12–P15, plus "Latihan agar pemahamannya lebih paten" yang memakai N = digit terakhir NPM.</p>
+  <div class="chips scroll" id="slideJump"></div>
+  <div id="slideList"></div>
+</section>
+
+<style>
+.mc{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:16px 18px;margin:12px 0}
+.mc .qh{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.mc .qt{font-weight:500;font-size:17px}
+.pl{font-size:13px;color:var(--du);font-weight:600;flex:none}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts button{text-align:left;background:transparent;display:flex;gap:10px;align-items:flex-start}
+.opts button b{font-family:var(--mono);color:var(--du);flex:none}
+.opts button.ok{border-color:var(--ok);background:rgba(126,226,184,.12)}
+.opts button.no{border-color:var(--no);background:rgba(255,122,92,.12)}
+.ex{margin-top:10px;padding:10px 14px;border-left:3px solid var(--du);background:var(--pn2);border-radius:0 10px 10px 0;color:var(--mut)}
+.ea{margin-top:10px;padding:12px 14px;background:var(--pn2);border-radius:10px;line-height:1.6}
+.sbx{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+textarea{width:100%;min-height:90px;margin-top:10px}
+</style>
+<section id="v-teori">
+  <h2>Soal teori</h2>
+  <p class="mut">Pilihan ganda langsung dinilai saat diklik. Esai: tulis jawabanmu dulu, lalu buka jawaban contoh. Label "pengayaan" berarti hitungan tambahan yang tidak tertulis eksplisit di slide.</p>
+  <div class="bar">
+    <label for="thMode">Jenis
+      <select id="thMode"><option value="mc">Pilihan ganda</option><option value="es">Esai</option></select></label>
+    <button id="thShuf">Acak urutan</button>
+    <button id="thReset">Ulangi dari awal</button>
+    <span class="sc" style="margin-left:auto">Skor pilihan ganda<b id="thScore">0 / 0</b></span>
+  </div>
+  <div class="chips" id="thChips"></div>
+  <p class="mut" id="thCount"></p>
+  <div id="thList"></div>
+</section>
+
+<style>
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.rg .paper{margin:0}
+.rg h3{font-size:18px;font-weight:600;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600}
+td.m,th.m{font-family:var(--mono)}
+.rg ul{margin:0;padding-left:1.1em}.rg li{margin:4px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<section id="v-ringkasan">
+  <h2>Ringkasan untuk dihafal</h2>
+  <div class="rg">
+    <div class="paper"><h3>Representasi 0–15</h3><div class="scroll"><table>
+      <thead><tr><th>Desimal</th><th class="m">Biner</th><th>Oktal</th><th>Heksa</th></tr></thead>
+      <tbody id="rgTab"></tbody></table></div></div>
+    <div class="paper"><h3>Pangkat yang sering dipakai</h3><div class="scroll"><table>
+      <thead><tr><th>n</th><th>2ⁿ</th><th>8ⁿ</th><th>16ⁿ</th></tr></thead><tbody id="rgPow"></tbody></table></div>
+      <h3 style="margin-top:18px">Cara konversi (sesuai slide)</h3>
+      <ul>
+        <li>Desimal → basis b: bagi terus dengan b sampai hasil bagi &lt; b; baca hasil bagi terakhir lalu sisa dari bawah ke atas.</li>
+        <li>Basis b → desimal: Σ digit × b<sup>posisi</sup> (paling kanan = 0).</li>
+        <li>Biner ↔ oktal: kelompok 3 bit dari kanan. Biner ↔ heksa: kelompok 4 bit dari kanan.</li>
+        <li>Oktal ↔ heksa: lewat biner.</li>
+      </ul></div>
+    <div class="paper"><h3>Aritmatika biner</h3><div class="scroll"><table>
+      <thead><tr><th>A</th><th>B</th><th>A + B</th><th>A − B</th><th>A × B</th></tr></thead>
+      <tbody>
+        <tr><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr>
+        <tr><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">1, pinjam 1 dari kiri</td><td class="m">0</td></tr>
+        <tr><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">1</td><td class="m">0</td></tr>
+        <tr><td class="m">1</td><td class="m">1</td><td class="m">10 → tulis 0, carry 1</td><td class="m">0</td><td class="m">1</td></tr>
+      </tbody></table></div>
+      <ul style="margin-top:12px">
+        <li>Pembagian: nilai ≥ pembagi → tulis 1 lalu kurangi; nilai &lt; pembagi → tulis 0, turunkan bit berikutnya.</li>
+        <li>Cek pembagian: pembilang = pembagi × hasil bagi + sisa.</li>
+        <li>Selalu verifikasi dengan mengubah operand dan hasil ke desimal.</li>
+      </ul></div>
+    <div class="paper"><h3>Tabel kebenaran &amp; shift</h3><div class="scroll"><table>
+      <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr></thead>
+      <tbody><tr><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td><td class="m">0</td></tr><tr><td class="m">0</td><td class="m">1</td><td class="m">0</td><td class="m">1</td><td class="m">1</td></tr><tr><td class="m">1</td><td class="m">0</td><td class="m">0</td><td class="m">1</td><td class="m">1</td></tr><tr><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">1</td><td class="m">0</td></tr></tbody></table></div>
+      <ul style="margin-top:12px">
+        <li>NOT membalik semua bit; wajib menyebut lebar word (mis. 8 bit).</li>
+        <li>AND = masking, OR = menyalakan bit, XOR = membalik bit terpilih.</li>
+        <li>Logical left shift: 0 masuk dari kanan, bit kiri dibuang (×2 per posisi bila tak ada 1 terbuang).</li>
+        <li>Logical right shift: 0 masuk dari kiri. Arithmetic right shift: salin bit tanda dari kiri.</li>
+      </ul></div>
+    <div class="paper"><h3>RAID 0–6</h3><div class="scroll"><table class="stack">
+      <thead><tr><th>Level</th><th>Teknik</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>RAID 0</td><td>Striping</td><td>Cepat, tidak tahan gagal disk</td></tr>
+        <tr><td>RAID 1</td><td>Mirroring</td><td>Ada salinan, kapasitas efektif berkurang</td></tr>
+        <tr><td>RAID 2</td><td>Bit-level + kode Hamming</td><td>Jarang digunakan</td></tr>
+        <tr><td>RAID 3</td><td>Byte-level + satu disk parity</td><td>Jarang digunakan</td></tr>
+        <tr><td>RAID 4</td><td>Block-level + disk parity khusus</td><td>Parity di satu disk</td></tr>
+        <tr><td>RAID 5</td><td>Block-level + parity terdistribusi</td><td>Toleransi 1 disk gagal</td></tr>
+        <tr><td>RAID 6</td><td>Dual parity terdistribusi</td><td>Toleransi 2 disk gagal</td></tr>
+      </tbody></table></div><p class="mut" style="margin:10px 0 0">RAID meningkatkan ketersediaan, tetapi bukan pengganti backup.</p></div>
+    <div class="paper"><h3>Memori eksternal: angka penting</h3><ul>
+      <li>HDD: 5.400–15.000 rpm; kinerja = seek time + rotational delay + transfer rate.</li>
+      <li>HDD modern: helium (hambatan udara turun), SMR (track tumpang tindih), HAMR (pemanasan lokal).</li>
+      <li>NAND: SLC 1 bit, MLC 2, TLC 3, QLC 4 bit per sel.</li>
+      <li>SSD: controller (ECC, wear leveling, garbage collection), cache, NAND. SATA III 6 Gbps; NVMe lewat PCIe.</li>
+      <li>CD 650–700 MB · DVD 4,7 GB / 8,5 GB · Blu-ray 25 GB / 50 GB.</li>
+      <li>Tape sequential · LTO-8 12 TB · LTO-9 18 TB (45 TB terkompresi 2,5:1).</li>
+      <li>Tren: cloud, hybrid (SSD+HDD), edge/fog. Masa depan: DNA, holographic, quantum memory.</li>
+    </ul></div>
+    <div class="paper"><h3>Mekanisme transfer I/O</h3><div class="scroll"><table class="stack">
+      <thead><tr><th>Mekanisme</th><th>Peran CPU</th><th>Kekuatan</th><th>Trade-off</th></tr></thead>
+      <tbody>
+        <tr><td>Programmed I/O</td><td>Polling dan transfer</td><td>Kontrol sederhana</td><td>CPU sibuk saat polling</td></tr>
+        <tr><td>Interrupt-driven</td><td>Start dan tangani event</td><td>Tidak busy waiting terus</td><td>Overhead interrupt handler</td></tr>
+        <tr><td>DMA</td><td>Setup dan completion</td><td>Efisien untuk block transfer</td><td>Setup, memory coherence</td></tr>
+        <tr><td>DDIO / cache-aware</td><td>Driver dan hardware path</td><td>Kurangi traffic DRAM</td><td>LLC contention dan NUMA</td></tr>
+        <tr><td>I/O channel</td><td>Kirim operasi tingkat tinggi</td><td>Parallel I/O kompleks</td><td>Kompleksitas dan biaya</td></tr>
+      </tbody></table></div></div>
+    <div class="paper"><h3>Antarmuka I/O</h3><ul>
+      <li>Register I/O: command (read/write/reset/start), data, status (ready/busy/completion/error).</li>
+      <li>USB: host controller → hub → device. USB-C hanya konektor.</li>
+      <li>SATA: 1,5 / 3 / 6 Gbps (signaling rate).</li>
+      <li>PCIe per lane: 5.0 = 32 GT/s, 6.0 = 64 GT/s, 7.0 = 128 GT/s; tiap lane TX + RX.</li>
+      <li>USB4 v2.0 hingga 80 Gbps. CXL: interconnect/memory, bukan USB/SATA.</li>
+      <li>Ethernet IEEE 802.3, copper atau fiber; NIC lewat driver + DMA.</li>
+    </ul></div>
+    <div class="paper"><h3>Sistem operasi</h3><ul>
+      <li>Fungsi inti: process, memory, I/O &amp; file system.</li>
+      <li>Long-term = admission · Medium-term = suspend/swap · Short-term = pilih ready task.</li>
+      <li>Scheduler memilih, dispatcher mengalihkan context. Kebijakan: FCFS, SJF, RR, Priority.</li>
+      <li>Waiting = waktu di ready queue · Turnaround = arrival → selesai · Response = arrival → pertama dapat CPU.</li>
+      <li>Page (virtual, tetap) ↔ frame (fisik) lewat page table. TLB = cache translasi; miss → page-table walk.</li>
+      <li>Segmentation: wilayah logis, base + limit. x86-64 terutama paging; ARM memakai MMU + translation tables.</li>
+    </ul></div>
+  </div>
+</section>
+
+</div></main>
+
+<style>
+.it{border-top:1px solid var(--ln);padding:16px 0}
+.it:first-of-type{border-top:0}
+.ih{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lt{font-family:var(--mono);color:var(--ac);font-size:18px;flex:none}
+.qq{font-size:18px;font-weight:500;flex:1 1 auto}
+.nb{font-family:var(--mono);white-space:nowrap}
+.tg{font-size:13px;color:var(--du);flex:none}
+.ia{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.ia label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.ia input{font-family:var(--mono);width:min(15em,100%);letter-spacing:.04em}
+.ia input.ok{border-color:var(--ok)}.ia input.no{border-color:var(--no)}
+.fb{margin-top:8px;font-size:15px}
+.fb .y{color:var(--ok);font-weight:600}.fb .n{color:var(--no);font-weight:600}
+.sol{margin-top:12px;background:#140b18;border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.sol h4{margin:16px 0 6px;font-family:var(--disp);font-size:16px;color:var(--ac)}
+.sol h4:first-child{margin-top:0}
+.sol p{margin:6px 0}
+.pk{font-family:var(--mono);font-size:15px;line-height:1.45;background:var(--pn);padding:12px 14px;border-radius:10px;margin:8px 0}
+.pk i{font-style:normal;color:var(--du)}
+.st{margin:8px 0;padding-left:1.3em}.st li{margin:3px 0}
+.fin{color:var(--ok);font-weight:600}
+.nt{color:var(--mut);font-size:15px}
+.eq{font-family:var(--mono);font-size:15px;line-height:1.9;background:var(--pn);padding:10px 14px;border-radius:10px;overflow-x:auto}
+.dvs{display:grid;gap:8px;margin:8px 0}
+.dv{display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:16px}
+.fr{display:inline-grid;text-align:center;min-width:3em}
+.fr span:last-child{border-top:2px solid var(--ink)}
+.ar{color:var(--du);font-size:14px}
+.dv b{color:var(--ac)}
+.mt{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.mt code{color:var(--ink)}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.card .it{border:0;padding:0}
+.sg{margin-top:28px}
+.sg>h3{font-size:20px;font-weight:600;margin-bottom:4px}
+footer{color:var(--du);font-size:14px}
+</style>
+<footer class="band"><div class="wrap">Disusun dari slide Pertemuan 9–15 mata kuliah Organisasi dan Arsitektur Komputer (Dr. Handrizal). Pola soal ujian hanya perkiraan; materi slide tetap acuan utama.</div></footer>
+
+<script src="engine.js"></script>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
